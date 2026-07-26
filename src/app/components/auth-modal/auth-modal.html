@@ -1,0 +1,60 @@
+<div class="modal-backdrop" (click)="onBackdrop($event)" data-testid="auth-modal">
+  <div class="modal">
+    <button class="close-btn" (click)="close.emit()" data-testid="auth-close-btn" aria-label="Close">×</button>
+    <div class="modal-head">
+      <h2 data-testid="auth-modal-title">
+        {{ mode === 'login' ? 'Welcome back' : 'Create your account' }}
+      </h2>
+      <p>
+        {{ mode === 'login'
+          ? 'Log in to download free PDFs and access your purchases.'
+          : 'Sign up in seconds — free forever, upgrade only when you need premium.' }}
+      </p>
+    </div>
+
+    <form (ngSubmit)="submit()" #f="ngForm" class="form">
+      @if (mode === 'signup') {
+        <label class="field">
+          <span>Full name</span>
+          <input type="text" name="name" [(ngModel)]="name" required autocomplete="name"
+                 data-testid="auth-name-input" placeholder="Jane Doe" />
+        </label>
+      }
+      <label class="field">
+        <span>Email</span>
+        <input type="email" name="email" [(ngModel)]="email" required autocomplete="email"
+               data-testid="auth-email-input" placeholder="you@example.com" />
+      </label>
+      <label class="field">
+        <span>Password</span>
+        <input type="password" name="password" [(ngModel)]="password" required minlength="6"
+               autocomplete="{{ mode === 'signup' ? 'new-password' : 'current-password' }}"
+               data-testid="auth-password-input" placeholder="At least 6 characters" />
+      </label>
+
+      @if (error) {
+        <div class="err" data-testid="auth-error">{{ error }}</div>
+      }
+
+      <button type="submit" class="btn btn-primary btn-block"
+              [disabled]="loading || !f.valid"
+              data-testid="auth-submit-btn">
+        {{ loading ? 'Please wait…' : (mode === 'login' ? 'Log in' : 'Create account') }}
+      </button>
+    </form>
+
+    <div class="switch">
+      @if (mode === 'login') {
+        <span>New here? </span>
+        <button type="button" (click)="switchMode('signup')" data-testid="auth-switch-signup">
+          Create an account
+        </button>
+      } @else {
+        <span>Already have an account? </span>
+        <button type="button" (click)="switchMode('login')" data-testid="auth-switch-login">
+          Log in
+        </button>
+      }
+    </div>
+  </div>
+</div>

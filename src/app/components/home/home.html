@@ -1,0 +1,85 @@
+<main class="home" data-testid="home">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="eyebrow">Study material · reimagined</span>
+      <h1>
+        Learn what matters.<br />
+        <span class="hero-accent">Skip the fluff.</span>
+      </h1>
+      <p class="hero-lead">
+        Free foundational guides for every learner, plus deeply-researched premium sets
+        for exams that decide your future — all as clean, downloadable PDFs.
+      </p>
+      <div class="hero-cta">
+        <a href="#free" class="btn btn-primary" data-testid="hero-cta-free">Browse free PDFs</a>
+        <a href="#premium" class="btn btn-ghost" data-testid="hero-cta-premium">See premium library</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Free PDFs -->
+  <section id="free" class="section" data-testid="section-free">
+    <div class="section-head">
+      <div>
+        <span class="section-eyebrow">Row 01 · always free</span>
+        <h2>Start here — no card, no catch</h2>
+      </div>
+      <p class="section-note">Four hand-picked guides to build a strong foundation.</p>
+    </div>
+    <div class="grid grid-4" data-testid="free-grid">
+      @for (p of free(); track p.id) {
+        <app-pdf-card [pdf]="p" [loading]="loadingId() === p.id"
+                      (action)="handlePdfAction($event)"></app-pdf-card>
+      }
+    </div>
+  </section>
+
+  <!-- Paid PDFs -->
+  <section id="premium" class="section" data-testid="section-paid">
+    <div class="section-head">
+      <div>
+        <span class="section-eyebrow">Row 02 · premium</span>
+        <h2>Deep-dives, worth every rupee</h2>
+      </div>
+      <p class="section-note">One-time payment via Razorpay. Yours to keep, forever.</p>
+    </div>
+    <div class="grid grid-4" data-testid="paid-grid">
+      @for (p of paid(); track p.id) {
+        <app-pdf-card [pdf]="p" [loading]="loadingId() === p.id"
+                      (action)="handlePdfAction($event)"></app-pdf-card>
+      }
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="section faq" data-testid="section-faq">
+    <div class="section-head">
+      <div>
+        <span class="section-eyebrow">FAQ</span>
+        <h2>Frequently asked questions</h2>
+      </div>
+    </div>
+    <div class="faq-list">
+      @for (f of faqs(); let i = $index; track f.question) {
+        <div class="faq-item" [class.open]="openFaq() === i"
+             [attr.data-testid]="'faq-item-' + i">
+          <button class="faq-q" (click)="toggleFaq(i)"
+                  [attr.data-testid]="'faq-toggle-' + i"
+                  [attr.aria-expanded]="openFaq() === i">
+            <span>{{ f.question }}</span>
+            <span class="faq-icon">{{ openFaq() === i ? '−' : '+' }}</span>
+          </button>
+          @if (openFaq() === i) {
+            <div class="faq-a" [attr.data-testid]="'faq-answer-' + i">{{ f.answer }}</div>
+          }
+        </div>
+      }
+    </div>
+  </section>
+
+  @if (toast(); as t) {
+    <div class="toast" [class.toast-ok]="t.kind === 'ok'" [class.toast-err]="t.kind === 'err'"
+         data-testid="toast">{{ t.text }}</div>
+  }
+</main>

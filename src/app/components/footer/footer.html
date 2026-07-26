@@ -1,0 +1,49 @@
+<footer class="site-footer" data-testid="site-footer">
+  <div class="footer-inner">
+    <div class="col brand-col">
+      <a class="brand" routerLink="/" data-testid="footer-brand">
+        <span class="brand-mark">L</span>
+        <span class="brand-name">Learning Made Easy</span>
+      </a>
+      <p class="brand-desc">
+        Study material without the noise. Free foundational guides + premium deep-dives,
+        all delivered as clean, downloadable PDFs.
+      </p>
+      <p class="brand-meta">
+        <span>Made for curious learners.</span><br />
+        <span>Support: support&#64;learningmadeeasy.in</span>
+      </p>
+    </div>
+
+    <div class="col">
+      <h4 class="col-title">Company</h4>
+      <ul>
+        @for (l of col2; track l.label) {
+          <li>
+            <a [routerLink]="l.link"
+               [attr.data-testid]="'footer-col2-' + l.label.toLowerCase().replaceAll(' ', '-')">
+              {{ l.label }}
+            </a>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div class="col">
+      <h4 class="col-title">Contribute</h4>
+      <ul>
+        @for (l of col3; track l.label) {
+          <li>
+            <a [routerLink]="l.link"
+               [attr.data-testid]="'footer-col3-' + l.label.toLowerCase().replaceAll(' ', '-')">
+              {{ l.label }}
+            </a>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© {{ year }} Learning Made Easy. All rights reserved.</span>
+  </div>
+</footer>

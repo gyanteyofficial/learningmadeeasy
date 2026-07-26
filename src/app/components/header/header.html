@@ -1,0 +1,41 @@
+<header class="site-header" data-testid="site-header">
+  <div class="header-inner">
+    <a class="brand" routerLink="/" data-testid="brand-logo">
+      <span class="brand-mark">L</span>
+      <span class="brand-name">Learning Made Easy</span>
+    </a>
+
+    <div class="header-actions">
+      @if (auth.isChecking()) {
+        <span class="checking" data-testid="auth-checking">…</span>
+      } @else if (!auth.isAuthenticated()) {
+        <button class="btn btn-ghost" data-testid="login-btn" (click)="authUi.open('login')">
+          Log in
+        </button>
+        <button class="btn btn-primary" data-testid="signup-btn" (click)="authUi.open('signup')">
+          Sign up
+        </button>
+      } @else {
+        <div class="user-menu" data-testid="user-menu">
+          <button class="user-chip" (click)="toggleMenu()" data-testid="user-chip">
+            <span class="avatar">{{ auth.user()!.name.charAt(0).toUpperCase() }}</span>
+            <span class="user-name">{{ auth.user()!.name }}</span>
+            <span class="chev">▾</span>
+          </button>
+          @if (menuOpen) {
+            <div class="dropdown" data-testid="user-dropdown">
+              <div class="dropdown-info">
+                <div class="dropdown-name">{{ auth.user()!.name }}</div>
+                <div class="dropdown-email">{{ auth.user()!.email }}</div>
+                <div class="dropdown-role">{{ auth.user()!.role }}</div>
+              </div>
+              <button class="dropdown-item" data-testid="logout-btn" (click)="logout()">
+                Log out
+              </button>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</header>

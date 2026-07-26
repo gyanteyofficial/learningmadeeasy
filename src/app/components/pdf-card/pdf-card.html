@@ -1,0 +1,35 @@
+<article class="card" [attr.data-testid]="'pdf-card-' + pdf.slug"
+         [class.card-paid]="pdf.is_paid" [class.card-purchased]="pdf.purchased">
+  <div class="thumb">
+    <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true">
+      <path fill="currentColor"
+        d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11z"/>
+      <path fill="currentColor" d="M8 12h8v2H8zM8 16h5v2H8z" opacity="0.55"/>
+    </svg>
+    <span class="thumb-badge" [class.badge-free]="!pdf.is_paid" [class.badge-paid]="pdf.is_paid">
+      {{ pdf.is_paid ? 'Premium' : 'Free' }}
+    </span>
+  </div>
+
+  <div class="body">
+    <div class="cat">{{ pdf.category }}</div>
+    <h3 class="title" [attr.data-testid]="'pdf-title-' + pdf.slug">{{ pdf.title }}</h3>
+    <p class="desc">{{ pdf.description }}</p>
+  </div>
+
+  <div class="foot">
+    <span class="price" [class.free]="!pdf.is_paid">
+      @if (pdf.is_paid && pdf.purchased) {
+        <span class="owned">✓ Owned</span>
+      } @else {
+        {{ priceLabel }}
+      }
+    </span>
+    <button class="btn btn-primary btn-sm"
+            [disabled]="loading"
+            [attr.data-testid]="'pdf-action-' + pdf.slug"
+            (click)="action.emit(pdf)">
+      {{ actionLabel }}
+    </button>
+  </div>
+</article>
