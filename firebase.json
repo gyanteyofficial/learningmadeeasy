@@ -1,0 +1,10 @@
+{
+  "hosting": {
+    "public": "dist/learningmadeeasy/browser",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ]
+  }
+}
